@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Dear Wifey</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .page {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .active { display: flex; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Background Colors */
+        .pink-bg { background-color: #FFB6C1; } /* Light Pink */
+        .yellow-bg { background-color: #FFFFE0; } /* Yellow */
+        .green-bg { background-color: #90EE90; } /* Light Green */
+
+        /* Text Colors */
+        .wine-red { color: #722F37; }
+        .blue-text { color: blue; }
+        .red-text { color: red; }
+        .purple-text { color: purple; }
+
+        /* Buttons */
+        .btn {
+            padding: 15px 30px;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .open-btn { background-color: #CCFFCC; color: purple; }
+        .next-btn { position: absolute; bottom: 20px; right: 20px; }
+        .yellow-box { background-color: #FFFF99; color: white; }
+        .pink-box { background-color: #FFC0CB; color: #87CEEB; }
+        .white-box { background-color: white; color: #00BFFF; }
+        .red-box { background-color: red; color: darkblue; }
+
+        /* Image Containers */
+        .photo-container {
+            margin-bottom: 20px;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .heart-shape {
+            width: 250px;
+            height: 250px;
+            clip-path: path("M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z");
+            transform: scale(10); /* Scaling path to size */
+            background-color: gray; /* Fallback */
+            border: 5px solid; 
+        }
+
+        /* Simplified Shapes for Web Browsers */
+        .img-heart { 
+            width: 200px; height: 200px; 
+            object-fit: cover;
+            clip-path: url(#heart-clip);
+            border: 4px solid;
+        }
+
+        .img-square { width: 200px; height: 200px; object-fit: cover; border: 5px solid green; }
+        .img-round { width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 5px solid purple; }
+
+        /* Simple Animations */
+        .floating { animation: float 3s infinite ease-in-out; }
+        @keyframes float { 
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .sparkle { animation: pulse 1.5s infinite; }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Teddy Animation Simulation */
+        .teddy-box { font-size: 50px; }
+    </style>
+</head>
+<body>
+
+    <svg width="0" height="0">
+        <defs>
+            <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+                <path d="M0.5,0.88 L0.44,0.82 C0.18,0.58,0,0.42,0,0.29 C0,0.13,0.13,0,0.29,0 C0.38,0,0.47,0.04,0.53,0.11 C0.59,0.04,0.67,0,0.76,0 C0.92,0,1,0.13,1,0.29 C1,0.42,0.82,0.58,0.56,0.82 L0.5,0.88 Z" />
+            </clipPath>
+        </defs>
+    </svg>
+
+    <div id="page1" class="page active pink-bg">
+        <h1 class="wine-red">Welcome My Love</h1>
+        <div class="teddy-box floating">
+            🧸❤️🧸
+            <div style="font-size: 20px;">💖</div>
+        </div>
+        <p class="wine-red">Animated Red and Blue Hearts Floating...</p>
+        <button class="btn open-btn" onclick="nextPage(2)">Open</button>
+    </div>
+
+    <div id="page2" class="page pink-bg">
+        <div class="sparkle">🌠🌠🌠</div>
+        <img src="https://i.postimg.cc/y6Sk27TF/1768228047295-1.png" alt="Wifey 1" class="img-heart" style="border-color: darkblue;">
+        <p class="blue-text" style="width: 80%;">
+            My Dear Wifey 💗... <br>
+            this is for you to make you feel special bcz you are special ✨. <br>
+            I’m so glad to have you..... 🎀
+        </p>
+        <button class="btn next-btn yellow-box" onclick="nextPage(3)">Next</button>
+    </div>
+
+    <div id="page3" class="page pink-bg">
+        <div class="floating">💗💗💗</div>
+        <img src="https://i.postimg.cc/JhZsL9YL/photo2-jpg.png" alt="Wifey 2" class="img-square">
+        <p class="wine-red" style="width: 80%;">
+            You are the bestest wish of my life 💖✨ <br>
+            I want to live my life with you ❤️
+        </p>
+        <button class="btn next-btn pink-box" onclick="nextPage(4)">Next</button>
+    </div>
+
+    <div id="page4" class="page yellow-bg">
+        <div class="floating">🦋🦋🦋</div>
+        <img src="https://i.postimg.cc/QN4xR8Np/photo3-jpg.png" alt="Wifey 3" class="img-round">
+        <p class="red-text" style="width: 80%;">
+            you are perfect for me and I don’t wanna loose you 🥺. <br>
+            I hope we will stay together forever ♾️
+        </p>
+        <button class="btn next-btn white-box" onclick="nextPage(5)">Next</button>
+    </div>
+
+    <div id="page5" class="page green-bg">
+        <div class="floating">💙💙💙</div>
+        <img src="https://i.postimg.cc/W1MVbTVH/photo4-jpg.jpg" alt="Wifey 4" class="img-heart" style="border-color: red;">
+        <p class="purple-text" style="width: 80%;">
+            I love you so so muchhh more than I say in words ❤️💗
+        </p>
+        <p class="wine-red">thanks for watching this 💗💗</p>
+        <button class="btn red-box" onclick="nextPage(1)" style="color: darkblue;">Play Again</button>
+    </div>
+
+    <script>
+        function nextPage(pageNumber) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            // Show the target page
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+    </script>
+</body>
+</html>
